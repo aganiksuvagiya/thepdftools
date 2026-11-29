@@ -30,6 +30,21 @@ export class EncryptedPdfError extends Error {
   }
 }
 
+export class DamagedPdfError extends Error {
+  constructor() {
+    super("This file could not be read. It may be damaged, or it may not really be a PDF. Download or export it again, then try once more.");
+    this.name = "DamagedPdfError";
+  }
+}
+
+// Turns a failure from pdf.js while opening a file into an error with a message people can act on.
+export function openError(err: unknown): unknown {
+  const name = (err as { name?: string } | null)?.name;
+  if (name === "PasswordException") return new EncryptedPdfError();
+  if (name === "InvalidPDFException") return new DamagedPdfError();
+  return err;
+}
+
 const MIN_IMAGE_BYTES = 8 * 1024; // smaller images are not worth re-encoding
 const MAX_LOSSLESS_PIXELS = 50_000_000; // larger ones could run the browser tab out of memory
 // A lossless image is only turned into a JPEG when that saves a lot. Screenshots, charts and line art
@@ -227,6 +242,29 @@ function packRawImages(context: PDFContext): Set<PDFRef> {
   return packed;
 }
 
+// Opens a file with pdf-lib, turning its failures into errors with messages people can act on.
+async function openPdf(input: Uint8Array): Promise<PDFDocument> {
+  try {
+    const doc = await PDFDocument.load(input, { updateMetadata: false });
+    // A damaged file often loads and only fails when its pages are asked for.
+    doc.getPageCount();
+    return doc;
+  } catch (err) {
+    if (err instanceof Error && /encrypted/i.test(err.message)) throw new EncryptedPdfError();
+    console.warn("Could not read the PDF:", err);
+    throw new DamagedPdfError();
+  }
+}
+
+// For a file that needs no compressing: it must still be reported if it is broken.
+export async function checkNotDamaged(input: Uint8Array): Promise<void> {
+  try {
+    await openPdf(input);
+  } catch (err) {
+    if (!(err instanceof EncryptedPdfError)) throw err;
+  }
+}
+
 export interface SmartResult {
   bytes: Uint8Array;
   imagesTotal: number;
@@ -239,13 +277,7 @@ export async function smartCompress(
   onProgress?: (pct: number) => void
 ): Promise<SmartResult> {
   const { maxSide, quality } = SMART_LEVELS[level];
-  let doc: PDFDocument;
-  try {
-    doc = await PDFDocument.load(input, { updateMetadata: false });
-  } catch (err) {
-    if (err instanceof Error && /encrypted/i.test(err.message)) throw new EncryptedPdfError();
-    throw err;
-  }
+  const doc = await openPdf(input);
   const context: PDFContext = doc.context;
 
   const packed = packRawImages(context);
@@ -326,8 +358,7 @@ export async function rasterCompress(
   try {
     pdfDoc = await pdfjsLib.getDocument({ data: copy }).promise;
   } catch (err) {
-    if (err && (err as { name?: string }).name === "PasswordException") throw new EncryptedPdfError();
-    throw err;
+    throw openError(err);
   }
   const totalPages: number = pdfDoc.numPages;
   const outDoc = await PDFDocument.create();

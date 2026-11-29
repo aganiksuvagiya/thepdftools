@@ -7,6 +7,9 @@ import {
   RASTER_LEVELS,
   smartCompress,
   rasterCompress,
+  checkNotDamaged,
+  DamagedPdfError,
+  EncryptedPdfError,
   type CompressLevel,
   type SmartResult,
 } from "@/lib/pdf-compress-engine";
@@ -209,13 +212,14 @@ export default function PdfCompressClient({ targetKB }: { targetKB?: number } = 
     setCompressed(null);
     setNoGain(false);
     setAlreadySmall(false);
-    if (targetBytes && original.size <= targetBytes) {
-      setAlreadySmall(true);
-      return;
-    }
     setLoading(true);
 
     try {
+      if (targetBytes && original.size <= targetBytes) {
+        await checkNotDamaged(original.bytes);
+        setAlreadySmall(true);
+        return;
+      }
       const found = targetBytes ? await compressForTarget(original) : await compressAtLevel(original);
       if (found) {
         setCompressed({
@@ -228,7 +232,12 @@ export default function PdfCompressClient({ targetKB }: { targetKB?: number } = 
       }
     } catch (err) {
       console.error("PDF compression error:", err);
-      setError(`Compression failed: ${err instanceof Error ? err.message : String(err)}`);
+      // Only our own errors are worded for people; anything else stays in the console.
+      setError(
+        err instanceof EncryptedPdfError || err instanceof DamagedPdfError
+          ? err.message
+          : "Compression failed. The file may be damaged, or too large for this device. Export the PDF again, or try on a computer."
+      );
     } finally {
       setLoading(false);
       setStage("");

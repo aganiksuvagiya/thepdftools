@@ -12,7 +12,7 @@ import {
   pushGraphicsState,
   type PDFPage,
 } from "pdf-lib";
-import { EncryptedPdfError, loadPdfJs } from "@/lib/pdf-compress-engine";
+import { loadPdfJs, openError } from "@/lib/pdf-compress-engine";
 
 export type PageStyle = "auto" | "colour" | "bw";
 
@@ -507,8 +507,7 @@ export async function compressToTarget(
   try {
     source = await pdfjsLib.getDocument({ data: copy }).promise;
   } catch (err) {
-    if (err && (err as { name?: string }).name === "PasswordException") throw new EncryptedPdfError();
-    throw err;
+    throw openError(err);
   }
   const pages: number = source.numPages;
   const textPage: boolean[] = [];
