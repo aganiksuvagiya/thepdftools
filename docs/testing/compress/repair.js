@@ -1,0 +1,2 @@
+const { chromium } = require('playwright'); const path = require('path'); const S = process.argv[2];
+(async () => { const b = await chromium.launch(); const p = await b.newPage(); await p.goto('http://localhost:3100/repair-pdf', { waitUntil: 'load' }); await p.waitForTimeout(1500); await p.locator('input[type=file]').first().setInputFiles(path.join(S, 'serve', 'scan', 'b_random.pdf')); await p.waitForTimeout(3000); const e = p.locator('.bg-red-50'); console.log('repair page:', (await e.count()) ? await e.innerText() : 'no error shown'); await b.close(); })();
