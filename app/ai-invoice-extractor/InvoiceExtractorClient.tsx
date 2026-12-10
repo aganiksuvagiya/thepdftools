@@ -256,7 +256,7 @@ export default function InvoiceExtractorClient() {
     try {
       const [pdfjsLib, tesseract] = await Promise.all([loadPdfJs(), loadTesseract()]);
       const buffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: buffer }).promise;
       const totalPages = pdf.numPages;
       const allPages: string[] = [];
       let usedOcr = false;

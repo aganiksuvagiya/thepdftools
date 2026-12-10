@@ -44,7 +44,7 @@ export default function PdfToJpgClient() {
     try {
       const lib = await loadPdfJs();
       const buf = await f.arrayBuffer();
-      const doc = await lib.getDocument({ data: buf }).promise;
+      const doc = await lib.getDocument({ isEvalSupported: false, data: buf }).promise;
       setPdfDoc(doc);
       const thumbs: PageItem[] = [];
       for (let i = 1; i <= doc.numPages; i++) {

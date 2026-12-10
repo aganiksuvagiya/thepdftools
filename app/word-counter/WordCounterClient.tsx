@@ -168,7 +168,7 @@ export default function WordCounterClient() {
         useOcr && tesseract ? await tesseract.createWorker("eng", 1) : null;
 
       setProgress("Opening PDF...");
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: arrayBuffer }).promise;
 
       const pageSummaries: PageSummary[] = [];
       const extractedPages: string[] = [];

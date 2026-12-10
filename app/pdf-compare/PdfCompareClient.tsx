@@ -86,7 +86,7 @@ function previewText(text: string, limit = 240) {
 async function extractPdf(file: File): Promise<ExtractedPdf> {
   const pdfjsLib = await loadPdfJs();
   const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: arrayBuffer }).promise;
   const pages: string[] = [];
 
   for (let i = 1; i <= pdf.numPages; i += 1) {

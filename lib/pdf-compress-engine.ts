@@ -356,7 +356,7 @@ export async function rasterCompress(
   const copy = input.buffer.slice(input.byteOffset, input.byteOffset + input.byteLength);
   let pdfDoc;
   try {
-    pdfDoc = await pdfjsLib.getDocument({ data: copy }).promise;
+    pdfDoc = await pdfjsLib.getDocument({ isEvalSupported: false, data: copy }).promise;
   } catch (err) {
     throw openError(err);
   }

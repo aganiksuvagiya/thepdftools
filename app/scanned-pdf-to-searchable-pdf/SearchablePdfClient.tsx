@@ -118,7 +118,7 @@ export default function SearchablePdfClient() {
 
       const { PDFDocument, StandardFonts, rgb } = pdfLib;
       const buffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: buffer }).promise;
       const totalPages = pdf.numPages;
       setPageCount(totalPages);
 

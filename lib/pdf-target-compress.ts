@@ -505,7 +505,7 @@ export async function compressToTarget(
   const copy = input.slice();
   let source: any;
   try {
-    source = await pdfjsLib.getDocument({ data: copy }).promise;
+    source = await pdfjsLib.getDocument({ isEvalSupported: false, data: copy }).promise;
   } catch (err) {
     throw openError(err);
   }

@@ -169,7 +169,7 @@ export default function PdfRedactionClient() {
       try {
         const pdfjsLib = await loadPdfJs();
         const arrayBuffer = await nextFile.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: arrayBuffer }).promise;
         const renderedPages: PagePreview[] = [];
 
         for (let i = 1; i <= pdf.numPages; i += 1) {
@@ -439,7 +439,7 @@ export default function PdfRedactionClient() {
       const [pdfjsLib, pdfLib] = await Promise.all([loadPdfJs(), import("pdf-lib")]);
       const { PDFDocument } = pdfLib;
       const sourceBuffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: sourceBuffer }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: sourceBuffer }).promise;
       const outPdf = await PDFDocument.create();
 
       for (let i = 0; i < pages.length; i += 1) {

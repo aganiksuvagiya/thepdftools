@@ -1206,7 +1206,7 @@ export default function PdfEditorClient() {
         const arrayBuffer = await file.arrayBuffer();
         pdfBytesRef.current = arrayBuffer.slice(0);
 
-        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: arrayBuffer }).promise;
         pdfjsLibRef.current = pdfjsLib;
         pdfDocRef.current = pdf;
         const totalPages = pdf.numPages;

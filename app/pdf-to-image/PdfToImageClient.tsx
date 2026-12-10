@@ -48,7 +48,7 @@ export default function PdfToImageClient() {
     try {
       const pdfjsLib = await loadPdfJs();
       const arrayBuffer = await f.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: arrayBuffer }).promise;
       const count = pdf.numPages;
       setPageCount(count);
 
@@ -81,7 +81,7 @@ export default function PdfToImageClient() {
     try {
       const pdfjsLib = await loadPdfJs();
       const arrayBuffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: arrayBuffer }).promise;
       const results: ConvertedPage[] = [];
 
       for (let i = 1; i <= pdf.numPages; i++) {

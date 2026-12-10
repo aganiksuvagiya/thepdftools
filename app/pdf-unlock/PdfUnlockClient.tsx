@@ -70,7 +70,7 @@ export default function PdfUnlockClient() {
       const pdfjsLib = await loadPdfjsLib();
 
       try {
-        const pdf = await pdfjsLib.getDocument({ data: copyFileBuffer(buffer) }).promise;
+        const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: copyFileBuffer(buffer) }).promise;
         setPageCount(pdf.numPages);
         await pdf.destroy();
         setStage("ready");
@@ -149,7 +149,7 @@ export default function PdfUnlockClient() {
       setProgress("Loading PDF...");
 
       // Load with password if provided
-      const loadParams: any = { data: copyFileBuffer(buffer) };
+      const loadParams: any = { isEvalSupported: false, data: copyFileBuffer(buffer) };
       if (pwd) loadParams.password = pwd;
 
       let pdfDoc: any;

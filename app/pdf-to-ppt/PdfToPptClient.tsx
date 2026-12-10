@@ -64,7 +64,7 @@ export default function PdfToPptClient() {
       ]);
 
       const buf = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: buf }).promise;
       const numPages = pdf.numPages;
 
       const PptxGenJS = (pptxgen as { default?: typeof pptxgen } & typeof pptxgen).default ?? pptxgen;

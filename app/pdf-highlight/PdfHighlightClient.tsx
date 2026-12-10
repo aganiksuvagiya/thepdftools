@@ -139,7 +139,7 @@ export default function PdfHighlightClient() {
     try {
       const pdfjsLib = await loadPdfJs();
       const arrayBuffer = await nextFile.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: arrayBuffer }).promise;
       const renderedPages: PagePreview[] = [];
 
       for (let i = 1; i <= pdf.numPages; i += 1) {
@@ -299,7 +299,7 @@ export default function PdfHighlightClient() {
       const { PDFDocument, BlendMode, rgb } = pdfLib;
       const sourceBuffer = await file.arrayBuffer();
       // pdf.js takes over the buffer it is given, so each library gets its own copy.
-      const pdf = await pdfjsLib.getDocument({ data: sourceBuffer.slice(0) }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: sourceBuffer.slice(0) }).promise;
 
       // Normal case: draw on top of the original pages, so text, links and quality stay as they were.
       let original: Awaited<ReturnType<typeof PDFDocument.load>> | null = null;

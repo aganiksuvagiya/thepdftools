@@ -55,7 +55,7 @@ export default function PdfOcrClient() {
       ]);
 
       const buf = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const pdf = await pdfjsLib.getDocument({ isEvalSupported: false, data: buf }).promise;
       const numPages = pdf.numPages;
 
       setProgress("Initialising OCR engine…");

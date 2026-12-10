@@ -24,7 +24,7 @@ export default function ResultPreview({ bytes }: { bytes: Uint8Array }) {
       try {
         const pdfjsLib = await loadPdfJs();
         // pdf.js takes over the buffer it is given, and the download still needs the original
-        loaded = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+        loaded = await pdfjsLib.getDocument({ isEvalSupported: false, data: bytes.slice() }).promise;
         if (cancelled) loaded.destroy();
         else setDoc(loaded);
       } catch {

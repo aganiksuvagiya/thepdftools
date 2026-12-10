@@ -91,6 +91,7 @@ npx next build > build.log 2>&1
 - The production build renames classes: use `instanceof`, never `constructor.name` (this broke the form filler on the live site).
 - pdf.js takes ownership of the buffer you pass: give it a copy.
 - pdf.js and PptxGenJS are self-hosted in `public/vendor/`; do not go back to CDNs.
+- Every pdf.js `getDocument` call must pass `isEvalSupported: false` (CVE-2024-4367: the vendored 4.0.379 can run JavaScript from a malicious PDF font otherwise).
 - Every site URL must use `https://www.thepdftools.site`. Without `www`, canonicals looped with the redirect and Google did not index pages.
 - Standard PDF fonts cannot write Gujarati, Hindi or ₹. In the hidden text layer, vowel signs need 0.25 em width, or macOS PDFKit drops the next letter (pdf.js does not show this).
 - 100KB engine: do not add speck removal (it erases decimal points and i-dots). Keep shadowed phone-photo pages in tests. Judge by OCR, not only file size.
@@ -116,8 +117,11 @@ npx next build > build.log 2>&1
 | Nov 26 to 27 | `9d6014d` `c402e90` `ce0d961` | All-tools QA fixes: form filler, redaction, Unicode PDFs, invoice extractor, PNG-image compression, highlight, selectable text, JPG output |
 | Nov 27 | `51c738f` | Readable 100KB / 200KB compressor with black-and-white pages and preview |
 | Nov 29 | `37584b3` | Clear message for damaged PDFs in the compressor |
+| Dec 10 | `fix(security)` commit (not pushed yet) | Next.js 14.2.35 and `npm audit fix` (38 to 17 audit findings); `isEvalSupported: false` on every pdf.js `getDocument` (CVE-2024-4367) |
 
 ## 8. Current state
+
+Dec 10: the security commit above is committed on `main` but not pushed. Build passes; PDF to Image and Word Counter tested on a local production build only. `@imgly/background-removal` is held at 1.4.5: 1.7.0 renamed the `"medium"` model and broke the build.
 
 As of Nov 29 all code work is committed, pushed and live. `37584b3` was tested on the live site (Chromium): damaged, mislabelled, empty and cut-off files show the new message on the 100KB page and on `/pdf-compress`; password-locked files over the limit show the password message; 3-page / 100KB and 8-page / 200KB test scans stayed readable (99.7% of words by OCR).
 
@@ -130,6 +134,7 @@ As of Nov 29 all code work is committed, pushed and live. `37584b3` was tested o
 - Tesseract (OCR) still loads from jsDelivr; self-hosting needs a download, so ask.
 - PDF editor: edited pages become images; undo is per page; one text colour per line.
 - PPT / Word / Excel engines: no animations, text boxes (Word), conditional formatting (Excel) or old `.ppt/.doc/.xls`. Tested only with script-made files, never real Office files; SmartArt untested.
+- 17 npm audit findings left (Dec 10) need major upgrades: Next.js 15/16 (1 critical), pdfjs-dist 6, pptxgenjs, eslint 9+; `xlsx` has no npm fix (SheetJS ships fixes from its own site). The vendored pdf.js 4.0.379 is still old; upgrading it would remove the need for `isEvalSupported: false`.
 - Not tested anywhere: iPhone/Safari, real phone touch, real phone photos. Latest changes were not tested in Firefox.
 
 ## 10. Google Search Console
