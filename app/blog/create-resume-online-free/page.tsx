@@ -16,7 +16,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "BlogPosting",
-      headline: "How to Create a Resume Online for Free (No Signup, No Watermark)",
+      headline: "How to Make a Resume Online for Free (Build & Download, No Signup)",
       description:
         "Build a professional, ATS-friendly resume online for free and download it as a PDF. Step-by-step guide covering templates, formatting, ATS optimization, and section-by-section writing tips for 2026.",
       url: POST_URL,
@@ -34,7 +34,7 @@ const jsonLd = {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
         { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-        { "@type": "ListItem", position: 3, name: "How to Create a Resume Online for Free", item: POST_URL },
+        { "@type": "ListItem", position: 3, name: "How to Make a Resume Online for Free", item: POST_URL },
       ],
     },
     {
@@ -90,7 +90,7 @@ export default function CreateResumeOnlineFree() {
               </div>
 
               <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-                How to Create a Resume Online
+                How to Make a Resume Online
                 <span className="block bg-gradient-to-r from-brand-600 via-secondary-600 to-tertiary-500 bg-clip-text text-transparent">
                   for Free — No Signup, No Watermark
                 </span>

@@ -12,9 +12,9 @@ const PdfToWordClient = dynamic(() => import("./PdfToWordClient"), {
 });
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "PDF to Word Converter Online Free - No Upload",
+  title: "PDF to Word Converter Online Free - No Sign Up",
   description:
-    "Convert PDF to Word online free with no upload required. Extract editable text from PDFs in your browser with no signup.",
+    "Convert PDF to Word online free. Get an editable DOCX that keeps headings, lists and tables. No sign up, no watermark, and your file never leaves your device.",
   url: "https://www.thepdftools.site/pdf-to-word",
   keywords: [
     "pdf to word",
@@ -47,7 +47,7 @@ export default function PdfToWordPage() {
           priceCurrency: "USD",
         },
         description:
-          "Convert PDF files to editable Word documents for free online. Extract text and download as a .docx file — runs entirely in your browser.",
+          "Convert PDF files to editable Word documents for free online. Keeps headings, lists and tables and downloads as a .docx file — runs entirely in your browser.",
       },
       buildOrganizationSchema(),
       buildWebsiteSchema(),

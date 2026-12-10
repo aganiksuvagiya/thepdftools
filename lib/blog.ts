@@ -118,7 +118,7 @@ export const blogPosts: BlogPostEntry[] = [
   }),
   buildPost({
     slug: "create-resume-online-free",
-    title: "How to Create a Resume Online for Free (No Signup, No Watermark)",
+    title: "How to Make a Resume Online for Free (Build & Download, No Signup)",
     description: "Build a professional, ATS-friendly resume online for free and download it as a PDF. Templates, formatting tips, and a step-by-step walkthrough.",
     excerpt: "Build a professional, ATS-friendly resume online for free and download it as a PDF. Templates, formatting tips, and a step-by-step walkthrough.",
     publishedAt: "2026-06-14",

@@ -12,9 +12,9 @@ const PdfToExcelClient = dynamic(() => import("./PdfToExcelClient"), {
 });
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "PDF to Excel Converter Free — Extract Tables from PDF to XLSX",
+  title: "PDF to Excel Converter Online Free — PDF Tables to XLSX",
   description:
-    "Convert PDF to Excel online free — extract tables, data, and numbers from any PDF into an editable Excel spreadsheet (XLSX). No upload required, no signup, instant download.",
+    "Convert PDF to Excel online free. Extract tables and numbers from any PDF into an editable Excel spreadsheet (XLSX) with columns kept in place. No signup, files stay on your device.",
   url: "https://www.thepdftools.site/pdf-to-excel",
   keywords: [
     "pdf to excel",

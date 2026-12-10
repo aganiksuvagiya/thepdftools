@@ -12,9 +12,9 @@ const ResumeBuilderClient = dynamic(() => import("./ResumeBuilderClient"), {
 });
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Resume Builder Online Free No Upload",
+  title: "Free Resume Builder Online - Download PDF Without Paying",
   description:
-    "Build a professional resume online for free — add your experience, education, and skills, then download as a clean PDF. No signup, no uploads, runs in your browser.",
+    "Build a professional resume online for free — add your experience, education, and skills, then download as a clean PDF. No signup, no subscription, runs in your browser.",
   url: "https://www.thepdftools.site/resume-builder",
   keywords: [
     "resume builder",

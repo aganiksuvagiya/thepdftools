@@ -11,9 +11,9 @@ const WordCounterClient = dynamic(() => import("./WordCounterClient"), {
   ssr: false,
 });
 
-const pageTitle = "PDF Word Count Tool - Count Words in PDF Online Free";
+const pageTitle = "PDF Word Counter - Check Word Count in PDF Online Free";
 const pageDescription =
-  "Count words in PDF online free. Get accurate PDF word count, character count, reading time, page count, and OCR help for scanned PDFs in your browser.";
+  "Count words in PDF online free. A free PDF word counter tool and word count checker for words, characters, pages and reading time, with OCR help for scanned PDFs.";
 
 const faqs = [
   {
