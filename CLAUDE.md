@@ -145,6 +145,8 @@ As of Nov 29 all code work is committed, pushed and live. `37584b3` was tested o
 - Property `sc-domain:thepdftools.site` (another site may open first). The user signs in themselves in the built-in browser.
 - Dec 11: `https://www.thepdftools.site/sitemap.xml` submitted (read the same day, 130 pages). The old non-www sitemap is still listed; it was last read Jul 25.
 - Dec 11: live test passed and indexing requested for `/pdf-to-word`, `/pdf-to-excel`, `/word-counter`, `/resume-builder` and `/blog/create-resume-online-free` (www canonical seen in every live test). Before that, Google had last crawled `/pdf-to-word` on Nov 19 and still saw the non-www canonical.
+- Dec 11: `/pdf-split`, `/pdf-editor`, `/html-to-pdf` and `/pdf-form-filler` were "Crawled - currently not indexed" (last crawled in September). Live test passed (www canonical) and indexing requested for all four. If they are still not indexed in early January, add more page-specific content (real use cases, FAQ that matches the code).
+- Ideas found on Dec 11, not started: `/compress-pdf-to-100kb` and `/compress-pdf-to-200kb` have about 550 words against 1,300 to 1,900 on other tool pages, with many 100KB queries around position 30; new 50KB / 20KB / 500KB / 1MB pages (no Search Console data yet); PDF to Excel page content.
 - Priority pages as of Nov 27: PDF to Excel, PDF to Word, PPT to PDF, Compress PDF to 100KB.
 - Traffic numbers are deliberately not written here (public repo); read them in Search Console.
 
