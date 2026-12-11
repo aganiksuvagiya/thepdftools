@@ -118,8 +118,7 @@ npx next build > build.log 2>&1
 | Nov 27 | `51c738f` | Readable 100KB / 200KB compressor with black-and-white pages and preview |
 | Nov 29 | `37584b3` | Clear message for damaged PDFs in the compressor |
 | Dec 10 | `6d75010` | Next.js 14.2.35 and `npm audit fix` (38 to 17 audit findings); `isEvalSupported: false` on every pdf.js `getDocument` (CVE-2024-4367) |
-
-| Dec 10 | `seo(titles)` commit | New titles/descriptions for PDF to Word, PDF to Excel, Word Counter, Resume Builder and the resume blog post, chosen from Search Console queries |
+| Dec 10 | `db0928d` | New titles/descriptions for PDF to Word, PDF to Excel, Word Counter, Resume Builder and the resume blog post, chosen from Search Console queries |
 
 ## 8. Current state
 
@@ -144,7 +143,8 @@ As of Nov 29 all code work is committed, pushed and live. `37584b3` was tested o
 ## 10. Google Search Console
 
 - Property `sc-domain:thepdftools.site` (another site may open first). The user signs in themselves in the built-in browser.
-- **Pending:** submit `https://www.thepdftools.site/sitemap.xml`. Only the old non-www sitemap was listed on Nov 27. Needs the user's OK, or they do it.
+- Dec 11: `https://www.thepdftools.site/sitemap.xml` submitted (read the same day, 130 pages). The old non-www sitemap is still listed; it was last read Jul 25.
+- Dec 11: live test passed and indexing requested for `/pdf-to-word`, `/pdf-to-excel`, `/word-counter`, `/resume-builder` and `/blog/create-resume-online-free` (www canonical seen in every live test). Before that, Google had last crawled `/pdf-to-word` on Nov 19 and still saw the non-www canonical.
 - Priority pages as of Nov 27: PDF to Excel, PDF to Word, PPT to PDF, Compress PDF to 100KB.
 - Traffic numbers are deliberately not written here (public repo); read them in Search Console.
 
