@@ -138,7 +138,7 @@ export default function PdfCompressVariantPage({
                 {variant.badge}
               </p>
               <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-                {variant.title}
+                {"heading" in variant ? variant.heading : variant.title}
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
                 {variant.hero}

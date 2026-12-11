@@ -1,34 +1,67 @@
 export const PDF_COMPRESS_VARIANTS = [
   {
     slug: "compress-pdf-to-100kb",
-    title: "Compress PDF to 100KB Online Free",
+    title: "Compress PDF to 100KB Online Free – Reduce PDF Size to 100KB",
+    // Shorter on-page heading: the full title wraps to five lines on phones.
+    heading: "Compress PDF to 100KB Online Free",
     shortTitle: "Compress PDF to 100KB",
     description:
-      "Compress PDF to 100KB online free for form uploads, government portals, job applications, and exam submissions with a fast browser-based workflow.",
+      "Compress PDF to 100KB online free. Reduce or resize PDF size to under 100KB for exam forms, job portals and govt uploads, keep scans readable and preview before you download. No signup.",
     badge: "Target size workflow",
     primaryKeyword: "compress pdf to 100kb",
     hero:
-      "Reduce PDF size toward 100KB for portals and forms that reject larger files. Fast, private, and free to use.",
+      "Reduce PDF size to under 100KB for portals and forms that reject larger files. The tool finds the clearest version that fits, shows you a preview, and your PDF never leaves your device.",
     sections: [
       {
-        heading: "Why people search for compress PDF to 100KB",
+        heading: "How to compress a PDF to 100KB in 4 steps",
         body: [
-          "This search usually comes from a real deadline: a job portal, government form, scholarship upload, or exam application that rejects larger files. The need is not generic compression. It is a size-target workflow where the user wants the PDF small enough to submit without breaking readability.",
-          "The practical approach is to start with a balanced compression pass, inspect text clarity, and then try a stronger pass only if the file is still too large. Image-heavy scanned documents often need more compression than simple text PDFs.",
+          "Step 1: Drop your PDF into the box above, or click it to choose a file from your computer or phone.",
+          "Step 2: Pick a page style. Auto is right for most files. Choose Black & white for a scanned text document, or Colour when colour really matters, such as a photo ID.",
+          "Step 3: Press Compress PDF. The tool first makes the pictures inside the PDF smaller and keeps the text selectable. If the file is still above 100KB, it turns the pages into images and tries several quality steps to find the clearest one that fits under 100KB.",
+          "Step 4: Check the preview page by page and zoom in on names, numbers, signatures and stamps. If everything is readable, download the compressed PDF and upload it to the portal.",
         ],
       },
       {
-        heading: "Best workflow for 100KB targets",
+        heading: "Why people search for compress PDF to 100KB",
         body: [
-          "Upload the document and press Compress PDF. The tool first shrinks the pictures and keeps text selectable. If that is not enough, it turns the pages into images and picks the clearest quality that fits under 100KB. Use the preview to zoom into signatures, stamps, and small text before submitting the file anywhere important.",
-          "Leave the page style on Auto in most cases: colour is kept when it fits, and text pages switch to sharp black and white when colour would turn blurry. This works especially well for admit cards, ID proofs, certificates, and application forms with only a few pages.",
+          "This search usually comes from a real deadline: a job portal, government form, scholarship upload, or exam application that rejects larger files. The need is not generic compression. It is a size-target workflow where you want the PDF small enough to submit without breaking readability.",
+          "Generic compressors make a file smaller by a fixed amount, so you often have to try again and again before the PDF fits. This page works the other way round: you give it the limit, 100KB, and it looks for the best quality that stays under that limit.",
+        ],
+      },
+      {
+        heading: "Auto, Colour or Black & white: which page style to choose",
+        body: [
+          "Auto keeps colour when it fits in 100KB. When it does not, text pages become sharp black and white while photos and stamps stay as small colour pictures on top. This gives the most readable result for most mixed documents, such as an application form with a photo.",
+          "Colour keeps colour on every page. It is useful for one or two pages where colour matters, but with more pages the small text turns blurry sooner, because colour images need far more space than black and white.",
+          "Black & white turns every page into a sharp black-and-white image. It is the best choice for scanned certificates, mark sheets, letters and other text documents, and it usually lets more pages fit under 100KB. Photos and stamps turn grey in this mode.",
+        ],
+      },
+      {
+        heading: "Where a 100KB PDF limit is common",
+        body: [
+          "Many online application forms limit each document to 100KB or less. Common examples are exam and recruitment applications, scholarship and admission forms, and government service portals that ask for certificates, ID proofs, caste or income certificates, declarations and signed forms.",
+          "A 100KB limit is tight. A single scanned page from a phone camera is often 1 to 3 MB, so it has to become 10 to 30 times smaller. That is why one or two clean pages compress far better than a long document, and why the page style makes such a big difference.",
+        ],
+      },
+      {
+        heading: "Will the text stay readable?",
+        body: [
+          "For one to three pages, the result is usually clear. With more pages, each page gets less space, so small text becomes harder to read. When that happens, the tool tells you that small text may be hard to read and asks you to check the preview before you upload the file.",
+          "If the tool only had to shrink the pictures, the text stays selectable and searchable. If it had to turn pages into images to reach 100KB, the text can no longer be selected, but it still looks the same on screen and on paper.",
         ],
       },
       {
         heading: "What to do if the PDF is still too large",
         body: [
-          "Some scanned PDFs contain large embedded images, color pages, or repeated page backgrounds. In those cases, removing extra pages, rescanning in grayscale, or rebuilding the file from compressed images can help more than repeated compression alone.",
+          "If no readable version fits, the tool shows the smallest readable size it could make and tells you about how many pages fit in 100KB. Split the document with the PDF Split tool and compress each part, or upload only the pages the form actually asks for.",
+          "For a single page that will not fit, try Black & white, or scan the page again at a lower resolution. A password-protected PDF has to be unlocked with the PDF Unlock tool first, and if your file is already under 100KB, the tool tells you so and you can upload it as it is.",
           "A realistic goal is not always exactly 100KB. The better outcome is a file small enough for the portal while keeping the document readable and acceptable for verification.",
+        ],
+      },
+      {
+        heading: "Your PDF stays on your device",
+        body: [
+          "The compression runs inside your browser. Your PDF is not uploaded to our server, so certificates, ID proofs and other personal documents stay on your computer or phone. There is no signup, no watermark and no limit on how many files you compress.",
         ],
       },
     ],
@@ -38,12 +71,28 @@ export const PDF_COMPRESS_VARIANTS = [
         a: "Yes. Upload the file and press Compress PDF. The tool tries the gentlest options first and only reduces quality as far as the 100KB limit requires.",
       },
       {
+        q: "How do I reduce PDF size to 100KB?",
+        a: "Drop the PDF into the tool, keep the page style on Auto, press Compress PDF, check the preview and download. The tool picks the clearest quality that fits under 100KB for you.",
+      },
+      {
         q: "Will text stay readable after compression?",
         a: "Usually yes for text-based PDFs and scans with a few pages. The tool warns you when small text may be hard to read, and the preview lets you check before downloading.",
       },
       {
         q: "What if my PDF is still above 100KB?",
         a: "The tool tells you about how many pages fit at readable quality. Choose Black & white if your document is text, or split the file and compress each part.",
+      },
+      {
+        q: "Is my PDF uploaded to a server?",
+        a: "No. The PDF is compressed in your browser and is not uploaded to our server.",
+      },
+      {
+        q: "Can I compress a password-protected PDF?",
+        a: "Not directly. Remove the password with the PDF Unlock tool first, then compress the unlocked file.",
+      },
+      {
+        q: "Will the text still be selectable?",
+        a: "Yes, if shrinking the pictures was enough. If the pages had to be turned into images to fit under 100KB, the text looks the same but can no longer be selected. The result screen tells you which one happened.",
       },
       {
         q: "Is this useful for government and exam forms?",
