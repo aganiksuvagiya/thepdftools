@@ -95,6 +95,10 @@ export const PDF_COMPRESS_VARIANTS = [
         a: "Yes, if shrinking the pictures was enough. If the pages had to be turned into images to fit under 100KB, the text looks the same but can no longer be selected. The result screen tells you which one happened.",
       },
       {
+        q: "Does 100KB mean 100,000 or 102,400 bytes?",
+        a: "Portals count it differently, so the tool aims for 100,000 bytes or less. A file that size passes both ways of counting, and the sizes shown in the tool use 1 KB = 1000 bytes.",
+      },
+      {
         q: "Is this useful for government and exam forms?",
         a: "Yes. Target-size PDF compression is commonly used for portals that accept only small uploads.",
       },
@@ -245,6 +249,10 @@ export const PDF_COMPRESS_VARIANTS = [
       {
         q: "What is the difference between 100KB and 200KB compression targets?",
         a: "Both work the same way. 200KB leaves twice the room, so pages stay sharper, keep their colour more often, and more of them fit.",
+      },
+      {
+        q: "Does 200KB mean 200,000 or 204,800 bytes?",
+        a: "Portals count it differently, so the tool aims for 200,000 bytes or less. A file that size passes both ways of counting, and the sizes shown in the tool use 1 KB = 1000 bytes.",
       },
       {
         q: "Does compressing to 200KB reduce quality?",

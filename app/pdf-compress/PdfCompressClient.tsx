@@ -30,9 +30,9 @@ function smartMethod(smart: SmartResult): string {
     : "Rebuilt the PDF structure. Text is still selectable.";
 }
 
-function formatBytes(bytes: number): string {
+// Size-target pages count 1 KB as 1000 bytes, like most upload portals, so the shown size matches the limit.
+function formatBytes(bytes: number, k = 1024): string {
   if (bytes === 0) return "0 B";
-  const k = 1024;
   const sizes = ["B", "KB", "MB", "GB"];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
@@ -42,10 +42,12 @@ function SizeBadge({
   label,
   size,
   highlight,
+  base,
 }: {
   label: string;
   size: number;
   highlight?: boolean;
+  base?: number;
 }) {
   return (
     <div
@@ -63,7 +65,7 @@ function SizeBadge({
           highlight ? "text-brand-700" : "text-gray-700"
         }`}
       >
-        {formatBytes(size)}
+        {formatBytes(size, base)}
       </p>
     </div>
   );
@@ -106,7 +108,9 @@ export default function PdfCompressClient({ targetKB }: { targetKB?: number } = 
   const [pageStyle, setPageStyle] = useState<PageStyle>("auto");
   const [alreadySmall, setAlreadySmall] = useState(false);
 
-  const targetBytes = targetKB ? targetKB * 1024 : 0;
+  // 100 KB means 100,000 bytes here: a file under that also fits portals that count 1 KB as 1024 bytes.
+  const targetBytes = targetKB ? targetKB * 1000 : 0;
+  const kb = targetKB ? 1000 : 1024;
 
   const handleFiles = useCallback((files: File[]) => {
     const file = files[0];
@@ -183,7 +187,7 @@ export default function PdfCompressClient({ targetKB }: { targetKB?: number } = 
     return {
       bytes,
       method: useKept ? smartMethod(kept!) : method,
-      warning: `The smallest readable result is ${formatBytes(bytes.byteLength)}, which is still above ${targetKB} KB. ${
+      warning: `The smallest readable result is ${formatBytes(bytes.byteLength, kb)}, which is still above ${targetKB} KB. ${
         pageStyle === "colour" ? "Black & white may make it much smaller. " : ""
       }${advice}`,
     };
@@ -417,11 +421,12 @@ export default function PdfCompressClient({ targetKB }: { targetKB?: number } = 
 
           {/* Size comparison */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <SizeBadge label="Original Size" size={original.size} />
+            <SizeBadge label="Original Size" size={original.size} base={kb} />
             {compressed ? (
               <SizeBadge
                 label="Compressed Size"
                 size={compressed.size}
+                base={kb}
                 highlight
               />
             ) : (
@@ -458,7 +463,7 @@ export default function PdfCompressClient({ targetKB }: { targetKB?: number } = 
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
                 <span className="text-sm font-semibold text-green-700">
-                  {reduction}% smaller — saved {formatBytes(original.size - compressed.size)}
+                  {reduction}% smaller — saved {formatBytes(original.size - compressed.size, kb)}
                 </span>
               </div>
               {compressed.method && <p className="text-center text-xs text-gray-500">{compressed.method}</p>}

@@ -119,7 +119,8 @@ npx next build > build.log 2>&1
 | Nov 29 | `37584b3` | Clear message for damaged PDFs in the compressor |
 | Dec 10 | `6d75010` | Next.js 14.2.35 and `npm audit fix` (38 to 17 audit findings); `isEvalSupported: false` on every pdf.js `getDocument` (CVE-2024-4367) |
 | Dec 10 | `db0928d` | New titles/descriptions for PDF to Word, PDF to Excel, Word Counter, Resume Builder and the resume blog post, chosen from Search Console queries |
-| Dec 11 | `seo(compress-100kb)` commit | `/compress-pdf-to-100kb`: longer title, 4-step how-to, page-style guide, use cases, readability and privacy sections, FAQ 4 to 8 (552 to 1,211 words); on-page H1 kept short via optional `heading` in `lib/pdf-compress-variants.ts` |
+| Dec 11 | `81e4799` | `/compress-pdf-to-100kb`: longer title, 4-step how-to, page-style guide, use cases, readability and privacy sections, FAQ 4 to 8 (552 to 1,211 words); on-page H1 kept short via optional `heading` in `lib/pdf-compress-variants.ts` |
+| Dec 11 | `fix(compress-target)` commit | 100KB / 200KB targets are now 100,000 / 200,000 bytes (`targetKB * 1000`), so results fit portals that count 1 KB as 1000 or 1024 bytes; target pages show sizes with 1 KB = 1000 bytes (main `/pdf-compress` still 1024); new FAQ on each page explains it |
 
 ## 8. Current state
 
@@ -148,7 +149,6 @@ As of Nov 29 all code work is committed, pushed and live. `37584b3` was tested o
 - Dec 11: live test passed and indexing requested for `/pdf-to-word`, `/pdf-to-excel`, `/word-counter`, `/resume-builder` and `/blog/create-resume-online-free` (www canonical seen in every live test). Before that, Google had last crawled `/pdf-to-word` on Nov 19 and still saw the non-www canonical.
 - Dec 11: `/pdf-split`, `/pdf-editor`, `/html-to-pdf` and `/pdf-form-filler` were "Crawled - currently not indexed" (last crawled in September). Live test passed (www canonical) and indexing requested for all four. If they are still not indexed in early January, add more page-specific content (real use cases, FAQ that matches the code).
 - Ideas found on Dec 11, not started: `/compress-pdf-to-200kb` still has about 550 words (100KB page done Dec 11); new 50KB / 20KB / 500KB / 1MB pages (no Search Console data yet); PDF to Excel page content.
-- Open question for the user: the size target counts 100KB as 102,400 bytes (`targetKB * 1024` in `PdfCompressClient.tsx`); a portal that counts 100,000 bytes could reject a result in between. Not changed yet.
 - Priority pages as of Nov 27: PDF to Excel, PDF to Word, PPT to PDF, Compress PDF to 100KB.
 - Traffic numbers are deliberately not written here (public repo); read them in Search Console.
 
